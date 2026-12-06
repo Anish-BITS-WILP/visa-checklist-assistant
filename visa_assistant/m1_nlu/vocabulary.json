@@ -1,0 +1,60 @@
+{
+  "countries": {
+    "India": {"aliases": ["india", "bharat"], "demonyms": ["indian"]},
+    "United States": {"aliases": ["united states", "united states of america", "usa", "u.s.a.", "u.s.", "america"], "demonyms": ["american"]},
+    "United Kingdom": {"aliases": ["united kingdom", "uk", "u.k.", "britain", "great britain"], "demonyms": ["british"]},
+    "Germany": {"aliases": ["germany", "deutschland"], "demonyms": ["german"]},
+    "France": {"aliases": ["france"], "demonyms": ["french"]},
+    "Japan": {"aliases": ["japan"], "demonyms": ["japanese"]},
+    "Canada": {"aliases": ["canada"], "demonyms": ["canadian"]},
+    "Australia": {"aliases": ["australia"], "demonyms": ["australian"]},
+    "United Arab Emirates": {"aliases": ["united arab emirates", "uae", "u.a.e.", "emirates"], "demonyms": ["emirati"]},
+    "South Korea": {"aliases": ["south korea", "republic of korea"], "demonyms": ["south korean"]},
+    "North Korea": {"aliases": ["north korea"], "demonyms": ["north korean"]},
+    "Singapore": {"aliases": ["singapore"], "demonyms": ["singaporean"]},
+    "Nigeria": {"aliases": ["nigeria"], "demonyms": ["nigerian"]},
+    "Brazil": {"aliases": ["brazil"], "demonyms": ["brazilian"]},
+    "China": {"aliases": ["china"], "demonyms": ["chinese"]},
+    "Russia": {"aliases": ["russia"], "demonyms": ["russian"]},
+    "Mexico": {"aliases": ["mexico"], "demonyms": ["mexican"]},
+    "Ukraine": {"aliases": ["ukraine"], "demonyms": ["ukrainian"]},
+    "Pakistan": {"aliases": ["pakistan"], "demonyms": ["pakistani"]},
+    "Philippines": {"aliases": ["philippines"], "demonyms": ["filipino"]},
+    "Italy": {"aliases": ["italy"], "demonyms": ["italian"]},
+    "Spain": {"aliases": ["spain"], "demonyms": ["spanish"]},
+    "Nepal": {"aliases": ["nepal"], "demonyms": ["nepali", "nepalese"]},
+    "Sri Lanka": {"aliases": ["sri lanka"], "demonyms": ["sri lankan"]},
+    "Bangladesh": {"aliases": ["bangladesh"], "demonyms": ["bangladeshi"]},
+    "South Africa": {"aliases": ["south africa"], "demonyms": ["south african"]},
+    "Democratic Republic of the Congo": {"aliases": ["democratic republic of the congo", "dr congo", "drc"], "demonyms": []},
+    "Republic of the Congo": {"aliases": ["republic of the congo", "congo brazzaville"], "demonyms": []}
+  },
+  "ambiguous_countries": {
+    "korea": ["South Korea", "North Korea"],
+    "congo": ["Democratic Republic of the Congo", "Republic of the Congo"]
+  },
+  "purposes": {
+    "tourist": ["tourist", "tourism", "tour", "holiday", "vacation", "sightseeing", "leisure", "visiting family"],
+    "business": ["business", "conference", "business meeting", "trade fair", "work trip"],
+    "student": ["student", "study", "studying", "university", "college", "masters", "admission"],
+    "work": ["work visa", "work permit", "employment", "job offer", "relocating for work"],
+    "medical": ["medical", "treatment", "surgery"],
+    "transit": ["transit", "layover"]
+  },
+  "documents": {
+    "passport": {"label": "Valid passport (6+ months validity)", "aliases": ["passport"]},
+    "photos": {"label": "Passport-size photographs (2)", "aliases": ["photos", "photo", "photographs", "photograph", "passport size photos", "passport photos"]},
+    "application_form": {"label": "Completed visa application form", "aliases": ["application form", "visa form", "filled form", "visa application form"]},
+    "insurance": {"label": "Travel / medical insurance", "aliases": ["insurance", "travel insurance", "medical insurance"]},
+    "accommodation": {"label": "Proof of accommodation", "aliases": ["accommodation", "hotel booking", "hotel reservation", "accommodation proof", "proof of accommodation", "hotel"]},
+    "itinerary": {"label": "Flight itinerary / travel plan", "aliases": ["itinerary", "flight tickets", "flight booking", "flight reservation", "travel plan", "return ticket"]},
+    "bank_statements": {"label": "Bank statements (last 3-6 months)", "aliases": ["bank statements", "bank statement", "bank records"]},
+    "invitation_letter": {"label": "Business invitation letter", "aliases": ["invitation letter", "invitation", "invite letter"]},
+    "admission_letter": {"label": "University admission letter", "aliases": ["admission letter", "offer letter from university", "admit letter", "acceptance letter", "i-20", "cas"]},
+    "financial_proof": {"label": "Proof of funds / sponsorship", "aliases": ["proof of funds", "financial proof", "sponsorship letter", "funds proof", "financial documents", "sponsor letter"]},
+    "employer_letter": {"label": "Employer letter / NOC", "aliases": ["employer letter", "employment letter", "noc", "no objection certificate", "employment certificate"]},
+    "language_cert": {"label": "Language proficiency certificate", "aliases": ["language certificate", "ielts", "toefl", "language test", "language proficiency", "pte"]},
+    "police_clearance": {"label": "Police clearance certificate", "aliases": ["police clearance", "pcc", "police certificate", "police verification"]},
+    "medical_cert": {"label": "Medical examination certificate", "aliases": ["medical certificate", "medical exam", "medical examination", "health certificate", "tb test"]}
+  }
+}
