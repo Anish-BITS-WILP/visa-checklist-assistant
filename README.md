@@ -21,8 +21,7 @@ templates and data.
 ## Which LLM?
 
 We use **Google Gemini** (`gemini-3.1-flash-lite`, free tier). Set `LLM_PROVIDER=gemini` and `GEMINI_API_KEY` in `.env`
-(get a key at aistudio.google.com/apikey). To try another Gemini model, set `GEMINI_MODEL`. `gemini-2.5-flash` returned
-404 for our key, so the default is `gemini-3.1-flash-lite`.
+(get a key at aistudio.google.com/apikey).
 
 **Why an LLM at all, and not rules or a trained classifier?**
 - Users write messy free text: several details in one message ("Indian, off to Korea for a holiday"), typos, phrases
