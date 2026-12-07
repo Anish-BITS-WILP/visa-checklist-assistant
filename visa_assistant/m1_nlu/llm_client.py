@@ -14,8 +14,10 @@ GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 class LLMClient(Protocol):
     name: str
 
+    #used for returning a proper structured format that can be used by the system as an input
     def structured(self, system: str, user: str, tool_name: str, schema: dict) -> dict: ...
 
+    #used when The LLM is used to ask follow up questions to the user and the rLLM response needs to be natural language
     def text(self, system: str, user: str) -> str: ...
 
 

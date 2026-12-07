@@ -1,0 +1,74 @@
+{
+  "description": "Examples of the structured JSON Gemini is forced to return (record_extraction). Shape = ExtractionResult in models.py. Values are raw text from the user; normalizer.py turns them into canonical values afterwards.",
+  "examples": [
+    {
+      "user_message": "I'm Indian, going to Japan to study. I have my passport.",
+      "llm_output": {
+        "intent": "provide_info",
+        "nationality": "Indian",
+        "destination": "Japan",
+        "purpose": "study",
+        "docs_held": ["passport"],
+        "docs_removed": [],
+        "question": null
+      },
+      "after_normalizer": {
+        "nationality": "India",
+        "destination": "Japan",
+        "purpose": "student",
+        "docs_held": ["passport"]
+      }
+    },
+    {
+      "user_message": "Actually make that Germany",
+      "llm_output": {
+        "intent": "correct",
+        "nationality": null,
+        "destination": "Germany",
+        "purpose": null,
+        "docs_held": [],
+        "docs_removed": [],
+        "question": null
+      },
+      "after_normalizer": {
+        "destination": "Germany"
+      }
+    },
+    {
+      "user_message": "What size should the photos be?",
+      "llm_output": {
+        "intent": "ask_question",
+        "nationality": null,
+        "destination": null,
+        "purpose": null,
+        "docs_held": [],
+        "docs_removed": [],
+        "question": "What size should the photos be?"
+      },
+      "after_normalizer": {}
+    },
+    {
+      "user_message": "Holiday in Korea",
+      "llm_output": {
+        "intent": "provide_info",
+        "nationality": null,
+        "destination": "Korea",
+        "purpose": "holiday",
+        "docs_held": [],
+        "docs_removed": [],
+        "question": null
+      },
+      "after_normalizer": {
+        "purpose": "tourist",
+        "issues": [
+          {
+            "slot": "destination",
+            "kind": "ambiguous",
+            "raw": "Korea",
+            "options": ["South Korea", "North Korea"]
+          }
+        ]
+      }
+    }
+  ]
+}
