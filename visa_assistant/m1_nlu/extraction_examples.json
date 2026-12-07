@@ -1,5 +1,5 @@
 {
-  "description": "Examples of the structured JSON Gemini is forced to return (record_extraction). Shape = ExtractionResult in models.py. Values are raw text from the user; normalizer.py turns them into canonical values afterwards.",
+  "description": "Examples of the structured JSON Gemini is forced to return (record_extraction). Shape = ExtractionResult in models.py.",
   "examples": [
     {
       "user_message": "I'm Indian, going to Japan to study. I have my passport.",
@@ -11,12 +11,6 @@
         "docs_held": ["passport"],
         "docs_removed": [],
         "question": null
-      },
-      "after_normalizer": {
-        "nationality": "India",
-        "destination": "Japan",
-        "purpose": "student",
-        "docs_held": ["passport"]
       }
     },
     {
@@ -29,9 +23,6 @@
         "docs_held": [],
         "docs_removed": [],
         "question": null
-      },
-      "after_normalizer": {
-        "destination": "Germany"
       }
     },
     {
@@ -44,8 +35,7 @@
         "docs_held": [],
         "docs_removed": [],
         "question": "What size should the photos be?"
-      },
-      "after_normalizer": {}
+      }
     },
     {
       "user_message": "Holiday in Korea",
@@ -57,17 +47,6 @@
         "docs_held": [],
         "docs_removed": [],
         "question": null
-      },
-      "after_normalizer": {
-        "purpose": "tourist",
-        "issues": [
-          {
-            "slot": "destination",
-            "kind": "ambiguous",
-            "raw": "Korea",
-            "options": ["South Korea", "North Korea"]
-          }
-        ]
       }
     }
   ]
