@@ -1,0 +1,83 @@
+{
+  "properties": {
+    "intent": {
+      "default": "provide_info",
+      "enum": [
+        "provide_info",
+        "correct",
+        "confirm",
+        "deny",
+        "ask_question",
+        "greet",
+        "out_of_scope",
+        "restart"
+      ],
+      "title": "Intent",
+      "type": "string"
+    },
+    "nationality": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Nationality"
+    },
+    "destination": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Destination"
+    },
+    "purpose": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Purpose"
+    },
+    "docs_held": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Docs Held",
+      "type": "array"
+    },
+    "docs_removed": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Docs Removed",
+      "type": "array"
+    },
+    "question": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Question"
+    }
+  },
+  "type": "object"
+}
+
