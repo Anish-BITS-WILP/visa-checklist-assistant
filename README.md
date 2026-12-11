@@ -1,4 +1,4 @@
-# Visa Document Checklist Assistant  -  Conversational AI Assignment 1 (Group 178, Phase I)
+# Visa Document Checklist Assistant  -  Conversational AI Assignment 1 (Group 178, Phase 1)
 
 A task-oriented conversational assistant. The user states a goal in natural language ("I'm Indian, going to Germany
 for tourism"), is guided through the missing details, can change their mind mid-conversation, and finishes with a
