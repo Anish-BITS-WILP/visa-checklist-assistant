@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/*.json
+data/*.jsonl
+logs/
+.pytest_cache/
+.idea/
+data/
+.DS_Store
+git_token

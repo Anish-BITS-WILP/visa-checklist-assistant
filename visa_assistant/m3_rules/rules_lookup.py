@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Optional
 
@@ -11,6 +12,17 @@ from visa_assistant.m3_rules.failure_injection import FailureInjector
 from visa_assistant.models import DocDiff, Rule
 
 RULES_FILE = Path(__file__).resolve().parent / "data" / "visa_rules.json"
+
+
+# No rule matched: says what we do have, so the user can change something (used by the M3 adapter)
+@dataclass
+class NotFound:
+    nationality: str
+    destination: str
+    purpose: str
+    other_purposes: list[str] = field(default_factory=list)
+    other_destinations: list[str] = field(default_factory=list)
+    supported_nationalities: list[str] = field(default_factory=list)
 
 
 def _key(nationality: str, destination: str, purpose: str) -> tuple[str, str, str]:

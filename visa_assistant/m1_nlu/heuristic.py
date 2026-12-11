@@ -85,7 +85,7 @@ def _extract_countries(message: str, state: Optional[SessionState]) -> dict[str,
         else:
             unlabeled.append(m.raw)
 
-    
+
     for m in _CAP_UNKNOWN.finditer(message):
         start = m.start(2)
         if any(a <= start < b for a, b in spans) or m.group(2).lower() in _CAP_STOP:

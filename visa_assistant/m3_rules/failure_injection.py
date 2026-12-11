@@ -57,7 +57,9 @@ class FailureInjector:
         inj.arm("save", fail_save)
         return inj
 
-    def arm(self, service: str, spec: str) -> None:
+    def arm(self, service: str, spec: str, times: Optional[int] = None) -> None:
+        if times is not None:  # also accept arm("save", "error", 2), same as arm("save", "error:2")
+            spec = f"{spec}:{times}"
         if service not in SERVICES:
             raise ValueError(f"unknown service {service!r}; use one of {SERVICES}")
         plan = parse_spec(spec)

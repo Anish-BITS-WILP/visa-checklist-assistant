@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import uuid
 from typing import Optional
 
 from visa_assistant.config import Config
@@ -10,11 +11,15 @@ from visa_assistant.m1_nlu.extractor import Extractor
 from visa_assistant.m1_nlu.llm_client import LLMClient, build_llm
 from visa_assistant.m2_dialogue.manager import DialogueManager
 from visa_assistant.m2_dialogue.state_store import InMemoryStore, JsonFileStore
+from visa_assistant.integration.adapter import ChecklistAdapter, RetrieverAdapter, RulesAdapter
 from visa_assistant.m3_rules.checklist_service import ChecklistService
 from visa_assistant.m3_rules.failure_injection import FailureInjector
-from visa_assistant.m3_rules.retriever import Retriever
-from visa_assistant.m3_rules.rules_lookup import RulesService
 from visa_assistant.m4_response.responder import Responder
+
+
+# the saved-checklist reference IDs look like CHK-1A2B3C4D
+def _checklist_id() -> str:
+    return "CHK-" + uuid.uuid4().hex[:8].upper()
 
 
 # No LLM? Then we just run offline.
@@ -30,9 +35,11 @@ def build_assistant(cfg: Optional[Config] = None, llm: Optional[LLMClient] = Non
     in_memory = cfg.state_backend == "memory"
     manager = DialogueManager(
         extractor=Extractor(llm),
-        rules=RulesService(injector=injector),
-        checklists=ChecklistService(None if in_memory else cfg.data_dir / "saved_checklists.json", injector),
-        retriever=Retriever(),
+        rules=RulesAdapter(injector=injector),
+        checklists=ChecklistAdapter(
+            ChecklistService(None if in_memory else cfg.data_dir / "saved_checklists.json", injector,
+                             id_factory=_checklist_id)),
+        retriever=RetrieverAdapter(),
         responder=Responder(llm, cfg.use_llm_responses),
         store=InMemoryStore() if in_memory else JsonFileStore(cfg.data_dir),
     )
