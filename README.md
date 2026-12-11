@@ -79,10 +79,3 @@ scripts/   generate_transcripts.py, make_diagrams.py       (Member 4)     docs/ 
 | Test workload | `tests/scenarios.py` (13 scenarios / 29 turns) + unit tests |
 | Measurement procedure | `pytest -v`; `python scripts/generate_transcripts.py --llm` |
 | Platform | BITS Prayogshala |
-
-## Scope
-
-In scope (Phase I): slot filling, multi-turn state, validation, corrections, grounded retrieval with citations,
-mock lookup + write with confirmation, failure handling, review summary.
-Out of scope / Phase II: multi-agent planning, security hardening (prompt-injection defences, PII), AgentOps,
-evaluation with LLM-as-judge, vector DB / embeddings, MCP tool exposure.
