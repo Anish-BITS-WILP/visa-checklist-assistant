@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import platform
 import sys
+import textwrap
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,9 +22,33 @@ from visa_assistant.factory import build_assistant  # noqa: E402
 from visa_assistant.m3_rules.failure_injection import FailureInjector  # noqa: E402
 
 
-def expectation(must: list[str], must_not: list[str]) -> str:
-    parts = [f"contains `{n}`" for n in must] + [f"NOT `{n}`" for n in must_not]
-    return "; ".join(parts).replace("|", "/")
+# a short version of the reply for the table: first line, the "You have X of Y" line and the closing question
+def short_reply(reply: str, limit: int = 230) -> str:
+    lines = [ln.strip() for ln in reply.splitlines() if ln.strip()]
+    lines = [ln for ln in lines if not ln.startswith("Got it - ")] or lines  # skip "Got it - nationality: ..." echoes
+    if not lines:
+        return "(empty)"
+    picked = [lines[0]]
+    picked += [ln for ln in lines[1:] if ln.startswith(("Visa document checklist", "You have "))]
+    last = lines[-1]
+    if last.startswith("Shall I save"):
+        picked.append(last.split("?")[0] + "?")  # drop the long "you can also..." tail
+    elif len(lines) > 1 and last.endswith("?") and last not in picked:
+        picked.append(last)
+    if len(picked) == 1 and len(lines) > 1:
+        picked.append(lines[1])
+    text = " / ".join(picked).replace("|", "/")
+    return text if len(text) <= limit else text[:limit - 3].rstrip() + "..."
+
+
+# one turn on the screen: user line, assistant line (wrapped), action and result
+def show_turn(test_id: str, message: str, reply: str, action: str, ok: bool) -> None:
+    def block(label: str, text: str) -> str:
+        return textwrap.fill(text, width=100, initial_indent=f"  {label:<11}", subsequent_indent=" " * 13,
+                             break_on_hyphens=False)
+    print(f"\n[{'PASS' if ok else 'FAIL'}] {test_id}   action: {action}")
+    print(block("User:", message.strip() or "(empty message)"))
+    print(block("Assistant:", short_reply(reply, limit=400).replace(" / ", "  |  ")), flush=True)
 
 
 # runs one scenario, returns its transcript, report rows and pass count
@@ -36,6 +61,7 @@ def run_scenario(sc: dict, use_llm: bool, delay: float) -> tuple[list[str], list
 
     transcript = [f"\n## {sc['id']} - {sc['title']}\n"]
     rows, passed = [], 0
+    print(f"\n{'=' * 100}\n{sc['id']} - {sc['title']}\n{'=' * 100}", flush=True)
     for i, (message, must, must_not) in enumerate(sc["turns"]):
         if sc.get("arm") and sc["arm"][0] == i:
             injector.arm(*sc["arm"][1:])
@@ -49,8 +75,9 @@ def run_scenario(sc: dict, use_llm: bool, delay: float) -> tuple[list[str], list
         transcript.append(f"**User:** {message!r}\n\n```text\n{result.reply}\n```\n"
                           f"<sub>intent={trace['intent']} action={trace['action']} step={trace['step']} "
                           f"extractor={trace['extractor']}</sub>\n")
-        rows.append(f"| {sc['id']}.{i + 1} | {message.strip()!r} | {expectation(must, must_not)} | "
+        rows.append(f"| {sc['id']}.{i + 1} | {message.strip()!r} | {short_reply(result.reply)} | "
                     f"{trace['action']} | {'PASS' if ok else 'FAIL'} |")
+        show_turn(f"{sc['id']}.{i + 1}", message, result.reply, trace["action"], ok)
     return transcript, rows, passed, len(sc["turns"])
 
 
@@ -64,22 +91,28 @@ def main() -> None:
     mode = "configured LLM" if args.llm else "offline rule-based"
     transcripts = ["# Conversation transcripts\n",
                    f"Generated {now.isoformat(timespec='seconds')} | Python {platform.python_version()} | NLU: {mode}\n"]
-    rows, passed, total = [], 0, 0
+    sections, passed, total, scenarios_ok = [], 0, 0, 0
     for scenario in SCENARIOS:
         t, r, p, n = run_scenario(scenario, args.llm, args.delay)
         transcripts += t
-        rows += r
-        passed, total = passed + p, total + n
+        sections += [f"\n### {scenario['id']} - {scenario['title']}\n",
+                     "| Test | User says | Assistant replies (shortened) | Action | Result |",
+                     "|---|---|---|---|---|", *r]
+        passed, total, scenarios_ok = passed + p, total + n, scenarios_ok + (p == n)
 
     docs = ROOT / "docs"
     docs.mkdir(exist_ok=True)
     (docs / "transcripts.md").write_text("\n".join(transcripts))
     report = ["# Test execution report\n",
-              f"{passed}/{total} scripted turns passed. Run date: {now.date()}. Mode: {mode}, template replies.\n",
-              "Automated suite: `pytest -v`. Scenario tables below come from `tests/scenarios.py`.\n",
-              "| Test | User input | Expected | Actual action | Result |", "|---|---|---|---|---|", *rows]
+              f"{scenarios_ok}/{len(SCENARIOS)} scenarios and {passed}/{total} turns passed "
+              f"(end-to-end task success rate {scenarios_ok / len(SCENARIOS):.0%}). "
+              f"Run date: {now.date()}. Mode: {mode}, template replies.\n",
+              "Automated suite: `pytest -v`. Each table below is one scenario from `tests/scenarios.py`; "
+              "full replies are in `transcripts.md`.", *sections]
     (docs / "test_report.md").write_text("\n".join(report) + "\n")
-    print(f"{passed}/{total} turns passed -> docs/transcripts.md, docs/test_report.md")
+    print(f"\n{'=' * 100}\nRESULT: {scenarios_ok}/{len(SCENARIOS)} scenarios and {passed}/{total} turns passed "
+          f"(end-to-end task success rate {scenarios_ok / len(SCENARIOS):.0%})\n{'=' * 100}")
+    print("Written: docs/transcripts.md, docs/test_report.md")
     sys.exit(0 if passed == total else 1)
 
 
